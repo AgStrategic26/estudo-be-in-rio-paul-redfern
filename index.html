@@ -200,7 +200,7 @@ td.ok{color:var(--verde);font-weight:600}
 
 /* simulador */
 .simbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px}
-@media (max-width:780px){.simbox{grid-template-columns:1fr}}
+@media (max-width:780px){.simbox{grid-template-columns:minmax(0,1fr)}}
 .ctrl{display:grid;gap:22px;align-content:start}
 .ctrl label{display:flex;justify-content:space-between;gap:12px;font-size:18px}
 .ctrl label output{font-weight:600;font-variant-numeric:tabular-nums}
@@ -249,8 +249,22 @@ footer a{color:var(--mar)}
 .progress i{display:block;height:100%;background:var(--sol);transform-origin:0 50%;transform:scaleX(0)}
 @media (prefers-reduced-motion:reduce){.hero .wrap>*{animation:none}.reveal,.reveal.pre,.month,.month.pre{transition:none;transform:none;opacity:1}.ridge.pre path{stroke-dashoffset:0}.progress{display:none}html{scroll-behavior:auto}}
 
-:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ajustes de celular */
+.unit .row b,td.n{white-space:nowrap}
+#tUnid td:first-child,#tPrem td.n{white-space:nowrap}
+@media (max-width:520px){
+  .kpi{padding:18px 14px}
+  .kpi b{font-size:clamp(22px,6.6vw,28px);white-space:nowrap}
+  .kpi span{font-size:15px}
+  .gallery .g-i{grid-column:span 2!important}
+  .dates .date:last-child{grid-column:span 2}
+  .facts b{font-size:clamp(24px,7vw,30px)}
+  .unit .row{font-size:16px}
+  .unit .big{font-size:clamp(34px,10vw,46px)}
+  .pill{font-size:15px}.pill b{font-size:19px}
+}
 </style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 
@@ -814,7 +828,7 @@ function build() {
       { type:"scatter", label:"Mediana", data: REAL.map(d => ({ x: d.nome, y: d.med })), backgroundColor: T.fg, pointRadius: 4, order: 2 },
       { type:"scatter", label:"Diária do estudo", data: REAL.map(d => ({ x: d.nome, y: EST[d.nome] })), backgroundColor: T.sol, pointStyle: "rectRot", pointRadius: 9, order: 1 } ] },
     options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => c.dataset.type === "bar" ? `De ${brl(c.raw[0])} a ${brl(c.raw[1])}` : `${c.dataset.label}: ${brl(c.raw.y)}` } } },
-      scales: { x: { type: "category", grid: noGrid, ticks: { color: T.fg, maxRotation: 0, autoSkip: false, font: { size: narrow ? 11 : 14 } } }, y: { type: "logarithmic", min: 300, max: 15000, grid, afterBuildTicks: ax => { ax.ticks = [300, 500, 1000, 2000, 5000, 10000, 15000].map(v => ({ value: v })); }, ticks: { callback: v => "R$ " + fmt(v) } } } } }));
+      scales: { x: { type: "category", grid: noGrid, ticks: { color: T.fg, maxRotation: narrow ? 45 : 0, minRotation: narrow ? 45 : 0, autoSkip: false, font: { size: narrow ? 11 : 14 } } }, y: { type: "logarithmic", min: 300, max: 15000, grid, afterBuildTicks: ax => { ax.ticks = [300, 500, 1000, 2000, 5000, 10000, 15000].map(v => ({ value: v })); }, ticks: { callback: v => "R$ " + fmt(v) } } } } }));
   charts.push(new Chart($("cOcup"), { type: "bar", data: { labels: narrow ? ["Carnaval", "Lady Gaga", "Réveillon", "Shakira"] : [["Carnaval", "2026"], ["Lady Gaga", "2025"], ["Réveillon", "2025/26"], ["Shakira", "2026"]],
       datasets: [{ data: [99.75, 96.45, 92.71, 86.59], backgroundColor: [T.sol, T.sol, T.sol, T.soft], borderRadius: 4 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false }, vl: { fmt: v => fmt(v, 1) + "%", color: T.fg } },
