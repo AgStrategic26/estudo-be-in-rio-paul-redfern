@@ -549,22 +549,22 @@ function tir10(c, g, valor, u = UNID.s29) {
 const REAJ = .04; // reajuste anual de diárias e custos (inflação)
 const CDB = .116; // CDB 100% do CDI, líquido de IR (15%), com Selic de 13,75%
 
-/* ===== Diárias reais coletadas no Airbnb em 11/12/2026, estadias de 2 noites ===== */
+/* ===== Diárias reais coletadas no Airbnb em 16/12/2026, estadias de 2 noites ===== */
 const AB = "https://www.airbnb.com.br/s/Ipanema--Rio-de-Janeiro/homes?adults=2&room_types%5B%5D=Entire%20home%2Fapt&search_by_map=true&ne_lat=-22.9815&ne_lng=-43.2050&sw_lat=-22.9880&sw_lng=-43.2230&zoom_level=16";
 const REAL = [
-  { curto:"Útil", nome:"Dia útil",      quando:"3 a 5 mar 2027",     ci:"2027-03-03", co:"2027-03-05", n:18, min:404,  med:655,  max:874 },
-  { curto:"Fim sem.", nome:"Fim de semana", quando:"12 a 14 mar 2027",   ci:"2027-03-12", co:"2027-03-14", n:17, min:449,  med:655,  max:819 },
-  { curto:"Verão", nome:"Verão",         quando:"19 a 21 jan 2027",   ci:"2027-01-19", co:"2027-01-21", n:18, min:385,  med:771,  max:1080 },
-  { curto:"Carnaval", nome:"Carnaval",      quando:"6 a 8 fev 2027",     ci:"2027-02-06", co:"2027-02-08", n:14, min:2334, med:3600, max:13445, peak:1 },
-  { curto:"Réveillon", nome:"Réveillon",     quando:"30 dez a 1º jan",    ci:"2026-12-30", co:"2027-01-01", n:15, min:1785, med:5428, max:10317, peak:1 },
+  { curto:"Útil", nome:"Dia útil",      quando:"12 a 14 jan 2027",   ci:"2027-01-12", co:"2027-01-14", n:18, min:350,  med:726,  max:930 },
+  { curto:"Fim sem.", nome:"Fim de semana", quando:"15 a 17 jan 2027",   ci:"2027-01-15", co:"2027-01-17", n:18, min:350,  med:891,  max:1240 },
+  { curto:"Verão", nome:"Verão",         quando:"26 a 28 jan 2027",   ci:"2027-01-26", co:"2027-01-28", n:18, min:506,  med:707,  max:930 },
+  { curto:"Carnaval", nome:"Carnaval",      quando:"6 a 8 fev 2027",     ci:"2027-02-06", co:"2027-02-08", n:15, min:2113, med:3093, max:6550, peak:1 },
+  { curto:"Réveillon", nome:"Réveillon",     quando:"30 dez a 1º jan",    ci:"2026-12-30", co:"2027-01-01", n:15, min:1263, med:3645, max:10317, peak:1 },
 ];
 const EST = { "Dia útil":SHAPE.adr*K_ADR, "Fim de semana":SHAPE.adr*K_ADR, "Verão":SHAPE.adr*K_ADR*1.25, "Carnaval":SHAPE.adr*K_ADR*3.6, "Réveillon":SHAPE.adr*K_ADR*4.2 };
 
 /* ===== Calendário ===== */
 const EVENTOS = [
-  { id:"reveillon", nome:"Réveillon", local:"Orla de Copacabana e Ipanema", meses:[11,0], ano:"todo", imp:"alto", quando:"29 de dezembro a 2 de janeiro; estadias de 4 a 5 noites (premissa do estudo)", dado:"Ocupação hoteleira de 92,71% em Ipanema e Leblon no Réveillon 2025/26. A festa reuniu mais de 5,1 milhões de pessoas nos 13 palcos da cidade.", bloco:"Réveillon", real:"No Airbnb, perto do Posto 10: maior diária de R$ 10.317 e mediana de R$ 5.428 para 30/12 a 1º/1." },
-  { id:"verao", nome:"Alta temporada", local:"Praias de Ipanema e do Arpoador", meses:[0,1,2,11], ano:"todo", imp:"medio", quando:"Meados de dezembro ao início de março", dado:"Férias escolares, turismo de praia e a temporada de cruzeiros, que prevê mais de 325 mil passageiros no Píer Mauá entre outubro de 2026 e abril de 2027.", bloco:"Alta temporada", real:"No Airbnb, perto do Posto 10: maior diária de R$ 1.080 e mediana de R$ 771 num dia de semana de janeiro." },
-  { id:"carnaval", nome:"Carnaval", local:"Blocos de Ipanema e Sapucaí", meses:[1], ano:"todo", imp:"alto", quando:"2027: desfiles do Grupo Especial de 7 a 9 de fevereiro", dado:"Ocupação hoteleira de 99,75% em Ipanema e Leblon no Carnaval 2026. A diária média dos hotéis da cidade passou de R$ 2.000 por cinco noites seguidas.", bloco:"Carnaval", real:"No Airbnb, perto do Posto 10: maior diária de R$ 13.445 e mediana de R$ 3.600 para 6 a 8 de fevereiro de 2027." },
+  { id:"reveillon", nome:"Réveillon", local:"Orla de Copacabana e Ipanema", meses:[11,0], ano:"todo", imp:"alto", quando:"29 de dezembro a 2 de janeiro; estadias de 4 a 5 noites (premissa do estudo)", dado:"Ocupação hoteleira de 92,71% em Ipanema e Leblon no Réveillon 2025/26. A festa reuniu mais de 5,1 milhões de pessoas nos 13 palcos da cidade.", bloco:"Réveillon", real:"No Airbnb, perto do Posto 10: maior diária de R$ 10.317 e mediana de R$ 3.645 para 30/12 a 1º/1." },
+  { id:"verao", nome:"Alta temporada", local:"Praias de Ipanema e do Arpoador", meses:[0,1,2,11], ano:"todo", imp:"medio", quando:"Meados de dezembro ao início de março", dado:"Férias escolares, turismo de praia e a temporada de cruzeiros, que prevê mais de 325 mil passageiros no Píer Mauá entre outubro de 2026 e abril de 2027.", bloco:"Alta temporada", real:"No Airbnb, perto do Posto 10: maior diária de R$ 930 e mediana de R$ 707 num dia de semana de janeiro." },
+  { id:"carnaval", nome:"Carnaval", local:"Blocos de Ipanema e Sapucaí", meses:[1], ano:"todo", imp:"alto", quando:"2027: desfiles do Grupo Especial de 7 a 9 de fevereiro", dado:"Ocupação hoteleira de 99,75% em Ipanema e Leblon no Carnaval 2026. A diária média dos hotéis da cidade passou de R$ 2.000 por cinco noites seguidas.", bloco:"Carnaval", real:"No Airbnb, perto do Posto 10: maior diária de R$ 6.550 e mediana de R$ 3.093 para 6 a 8 de fevereiro de 2027." },
   { id:"rioopen", nome:"Rio Open", local:"Jockey Club, Gávea", meses:[1], ano:"todo", imp:"medio", quando:"2027: 13 a 21 de fevereiro", dado:"Torneio de tênis da série ATP 500, no Jockey Club, a poucos minutos do Leblon. A edição de 2027 amplia o complexo e deve receber pelo menos 50% mais público.", bloco:"Rio Open" },
   { id:"pascoa", nome:"Semana Santa e Tiradentes", local:"Cidade inteira", meses:[3], ano:"todo", imp:"medio", quando:"Março ou abril, conforme o ano. Em 2027, Sexta-feira Santa em 26/3 e Tiradentes numa quarta (21/4)", dado:"Feriadão de outono que movimenta o turismo doméstico.", bloco:"Semana Santa" },
   { id:"show", nome:"Todo Mundo no Rio", local:"Praia de Copacabana", meses:[4], ano:"todo", imp:"alto", quando:"Início de maio; atração de 2027 a anunciar", dado:"Show gratuito anual: Madonna em 2024, Lady Gaga em 2025 (2,1 milhões de pessoas) e Shakira em 2026. No show da Lady Gaga, a ocupação prevista em Ipanema e Leblon era de 96,45% (ABIH-RJ, dias antes do show). O evento está garantido até 2028.", bloco:"Show em Copacabana" },
@@ -619,7 +619,7 @@ $("kpis").innerHTML = KPIS.map(([v, t, s, m]) => `<div class="kpi${m ? " main" :
 $("kpis").querySelectorAll("b").forEach(b => tween(b, +b.dataset.v * .4, +b.dataset.v, v => kf(v, b.dataset.t), 1500));
 
 /* ===== diárias reais ===== */
-$("realLead").textContent = "Preços reais de apartamentos inteiros de até 1 quarto em Ipanema e no Leblon, na região do Posto 10, coletados no Airbnb em 11 de dezembro de 2026, para 2 hóspedes e estadias de 2 noites. Em destaque, a maior diária encontrada em cada data. O valor é o total pago pelo hóspede, já com limpeza e taxas, dividido pelas noites.";
+$("realLead").textContent = "Preços reais de apartamentos inteiros de até 1 quarto em Ipanema e no Leblon, na região do Posto 10, coletados no Airbnb em 16 de dezembro de 2026, para 2 hóspedes e estadias de 2 noites. Em destaque, a maior diária encontrada em cada data. O valor é o total pago pelo hóspede, já com limpeza e taxas, dividido pelas noites.";
 $("dates").innerHTML = REAL.map(d => `<div class="date${d.peak ? " peak" : ""}"><small>${d.quando}</small><h3>${d.nome}</h3>
   <div class="p">${brl(d.max)}</div><div class="r">maior diária · mediana ${brl(d.med)} · menor ${brl(d.min)} · ${d.n} anúncios</div>
   <a href="${AB}&checkin=${d.ci}&checkout=${d.co}" target="_blank" rel="noopener">Ver no Airbnb agora →</a></div>`).join("");
@@ -776,7 +776,7 @@ $("custos").innerHTML = [
 $("fontes").innerHTML = [
   ["Book oficial Be.in.Rio Paul Redfern (Opportunity Imobiliário)"],
   ["Estudo de mercado e rentabilidade da gestora parceira, Be.in.Rio Paul Redfern"],
-  ["Airbnb: anúncios de Ipanema e Leblon perto do Posto 10, coleta em 11/12/2026", AB],
+  ["Airbnb: anúncios de Ipanema e Leblon perto do Posto 10, coleta em 16/12/2026", AB],
   ["GuestFavorites: Airbnb em Ipanema, 2026", "https://www.guestfavorites.com/airbnb-occupancy-rates-in-ipanema-rio-de-janeiro-brazil"],
   ["AirROI: Airbnb no Rio de Janeiro, out/2025 a set/2026", "https://airroi.com/airbnb-data/brazil/rio-de-janeiro/rio-de-janeiro"],
   ["Airbtics: receita de Airbnb no Rio", "https://airbtics.com/annual-airbnb-revenue-in-rio-de-janeiro-brazil"],
